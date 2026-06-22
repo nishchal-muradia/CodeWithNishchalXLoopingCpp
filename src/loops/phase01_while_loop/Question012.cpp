@@ -1,0 +1,31 @@
+#include <climits>
+#include <cstdlib>
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    // Question 12: Reverse the given number and print the reversed value.
+    int number = 12345;
+    int value = abs(number);
+    int reversed = 0;
+
+    while (value > 0) {
+        reversed = reversed * 10 + value % 10;
+        value /= 10;
+    }
+
+    if (number < 0) {
+        reversed = -reversed;
+    }
+
+    cout << "Reversed = " << reversed << endl;
+    return 0;
+}
+
+/*
+ * Explanation:
+ * We keep the original number in a variable and repeatedly take its last digit using % 10.
+ * The reversed number is built by multiplying the current reverse by 10 and adding that digit.
+ * After each step, the last digit is removed using / 10 until no digits are left.
+ */
